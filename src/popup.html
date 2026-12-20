@@ -1,0 +1,52 @@
+<main id="root" lang="zh-CN">
+  <section id="panel" aria-labelledby="title">
+    <header>
+      <svg class="gauge" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.35 19a10 10 0 1 1 15.3 0H4.35Z"/><path d="M5.8 13h1M8 8.3l.6.8M12 6v1M17.8 13h.6M12 14l4.6-5.5"/>
+        <circle cx="12" cy="14" r="1.2"/>
+      </svg>
+      <h1 id="title">网络测速</h1>
+      <button id="close" aria-label="关闭" title="关闭 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="connection">
+      <label for="source">测速源</label>
+      <div class="sourceLine">
+        <select id="source" aria-label="测速源">
+          <option value="china">自动 · 中国大陆优先</option>
+          <option value="nearby">自动 · 低延迟优先</option>
+          <option value="auto">自动 · Cloudflare 优先</option>
+        </select>
+        <button id="refresh" aria-label="比较节点延迟" title="比较内置节点的延迟，不进行带宽测速">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
+        </button>
+      </div>
+      <span>当前节点</span><span id="node">测速时获取</span>
+      <span title="测速节点看到的网络出口地址">公网 IP</span>
+      <div class="ipLine"><span id="ip" dir="ltr">—</span><button id="lookup" aria-label="查询公网 IP" title="只查询公网 IP 和节点位置">查询</button></div>
+    </div>
+    <div class="readings">
+      <div class="speed">
+        <div class="label"><svg class="down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v12m-5-5 5 5 5-5"/></svg>下载<span id="downUnit">MB/s</span></div>
+        <div class="number" id="down">—</div>
+      </div>
+      <div class="speed">
+        <div class="label"><svg class="up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg>上传<span id="upUnit">MB/s</span></div>
+        <div class="number" id="up">—</div>
+      </div>
+      <div class="metrics">
+        <div title="空闲时往返当前节点的延迟中位数">延迟<b id="latency">—</b><span>ms</span></div>
+        <div title="相邻两次延迟差值的绝对值平均数">抖动<b id="jitter">—</b><span>ms</span></div>
+      </div>
+    </div>
+    <fieldset id="modes" aria-label="测速模式">
+      <label><input type="radio" name="mode" value="standard" checked><span>标准 · 15 秒/项</span></label>
+      <label><input type="radio" name="mode" value="quick"><span>快速 · 3 秒/项</span></label>
+    </fieldset>
+    <div id="status" role="status">约 30 秒 · 不限总流量，可能消耗数 GB</div>
+    <button id="action">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path id="symbol" d="M4 2.5v11L13 8z"/></svg>
+      <span id="actionText">开始测速</span>
+    </button>
+    <footer><span id="route">自动切换</span><i></i><span id="protocol">WSS</span><span id="amount"></span></footer>
+  </section>
+</main>
